@@ -1,10 +1,34 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-<uses-permission android:name="android.permission.INTERNET"/>
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>9iuyrf z 
+    <!-- No INTERNET permission on purpose: the app works fully offline and
+         nothing (including vault content) can be sent anywhere by it. -->
+
+    <!-- Photo/video access so the vault can move items out of the Gallery:
+         the app copies the chosen items into private storage and then deletes
+         the originals (Android shows a confirmation dialog for the delete).
+         Google Play requires a "Photo and video permissions" declaration in
+         the Play Console for READ_MEDIA_IMAGES / READ_MEDIA_VIDEO. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <!-- Android 14+: lets users grant access to selected photos only. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- Android 10 and older: delete originals and "Unhide" back to Gallery. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <!-- allowBackup / dataExtractionRules keep vault files out of Google
+         Drive backups and device-to-device transfers. -->
     <application
         android:label="Flexculator"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:requestLegacyExternalStorage="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

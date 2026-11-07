@@ -1,17 +1,50 @@
-# iphone_calculator
+# Flexculator
 
-A new Flutter project.
+A calculator app for Android and iOS with a hidden private vault.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Calculator.** Correct operator precedence, live result preview, smart `%`
+  (`50 + 10% = 55`), backspace, `+/−`, and long-press `⌫` to clear.
+- **Scientific calculator.** Parentheses, sin/cos/tan and their inverses,
+  DEG/RAD, ln, log, eˣ, 10ˣ, √, xʸ, x², ¹/x, x!, π and e.
+- **Unit converter.** Temperature, length, weight, area, volume, speed, time,
+  data, pressure, energy and angle.
+- **Private vault.** Type your PIN on the calculator and press `=`. Store
+  photos, videos, files and notes that are hidden from the Gallery. Blocks
+  screenshots, auto-locks, and has a recovery question. See
+  [docs/private-vault-research.md](docs/private-vault-research.md).
+- **Appearance.** Light, dark or system theme, with 8 accent colours.
+- **Privacy policy.** Available in the app (drawer → Privacy Policy) and in
+  [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
-A few resources to get you started if this is your first Flutter project:
+All features are reachable from the navigation drawer.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Project structure
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib/
+  main.dart                    app entry, theme wiring
+  app_settings.dart            persisted preferences
+  home_shell.dart              scaffold + navigation drawer
+  calculator/                  expression engine, input controller, UI
+  converter/                   unit definitions and converter UI
+  vault/                       PIN auth, private storage, vault screens
+  settings/appearance_page.dart
+  privacy/privacy_policy.dart
+```
+
+## Development
+
+```bash
+flutter pub get
+flutter test        # engine, controller, vault auth and widget tests
+flutter run
+```
+
+Release signing: create `android/key.properties` (`storeFile`, `storePassword`,
+`keyAlias`, `keyPassword`). Without it, release builds use the debug key so
+the project still builds.
+
+Before publishing, replace the placeholder contact details in
+`lib/privacy/privacy_policy.dart` and `PRIVACY_POLICY.md`.

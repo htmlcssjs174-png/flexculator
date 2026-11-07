@@ -46,3 +46,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Local artifacts
+*.lnk
+build_log.txt
+/android/build/
+android/key.properties
+android/.kotlin/

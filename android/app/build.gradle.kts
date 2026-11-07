@@ -1,9 +1,15 @@
 
 import java.util.Properties
 
+// Release signing is optional: without android/key.properties the release
+// build falls back to the debug key so the project still builds for anyone.
+val keystorePropertiesFile = rootProject.file("key.properties")
 val keystoreProperties = Properties().apply {
-    load(rootProject.file("key.properties").inputStream())
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
 }
+val hasReleaseKeystore = keystorePropertiesFile.exists()
 
 plugins {
     id("com.android.application")
@@ -22,7 +28,7 @@ android {
     }
 
     defaultConfig {
-applicationId = "com.alidevstudio.flexculator"
+        applicationId = "com.alidevstudio.flexculator"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -30,17 +36,23 @@ applicationId = "com.alidevstudio.flexculator"
     }
 
     signingConfigs {
-        create("release") {
-            keyAlias = keystoreProperties["keyAlias"] as String
-            keyPassword = keystoreProperties["keyPassword"] as String
-            storeFile = file(keystoreProperties["storeFile"] as String)
-            storePassword = keystoreProperties["storePassword"] as String
+        if (hasReleaseKeystore) {
+            create("release") {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }
