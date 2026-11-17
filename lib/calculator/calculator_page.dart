@@ -175,55 +175,60 @@ class _Display extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          if (scientific)
-            Align(
-              alignment: Alignment.topLeft,
-              child: Text(
-                calc.angleMode == AngleMode.degrees ? 'DEG' : 'RAD',
-                style: TextStyle(color: p.secondaryText, fontSize: 13, letterSpacing: 1),
+      // Full width so the right-aligned text hugs the right edge instead of the
+      // whole display shrinking to its content and being centred.
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            if (scientific)
+              Align(
+                alignment: Alignment.topLeft,
+                child: Text(
+                  calc.angleMode == AngleMode.degrees ? 'DEG' : 'RAD',
+                  style: TextStyle(color: p.secondaryText, fontSize: 13, letterSpacing: 1),
+                ),
               ),
+            const Spacer(),
+            Text(
+              calc.history,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: p.secondaryText, fontSize: 22),
             ),
-          const Spacer(),
-          Text(
-            calc.history,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: p.secondaryText, fontSize: 22),
-          ),
-          const SizedBox(height: 4),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            reverse: true,
-            child: Semantics(
-              liveRegion: true,
-              child: Text(
-                main,
-                maxLines: 1,
-                style: TextStyle(
-                  color: p.displayText,
-                  fontSize: _fontSize(main, maxSize),
-                  fontWeight: FontWeight.w300,
-                  height: 1.1,
+            const SizedBox(height: 4),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              reverse: true,
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  main,
+                  maxLines: 1,
+                  style: TextStyle(
+                    color: p.displayText,
+                    fontSize: _fontSize(main, maxSize),
+                    fontWeight: FontWeight.w300,
+                    height: 1.1,
+                  ),
                 ),
               ),
             ),
-          ),
-          SizedBox(
-            height: 32,
-            child: error != null
-                ? Text(error, style: TextStyle(color: p.errorText, fontSize: 22))
-                : Text(
-                    preview == null ? '' : '= $preview',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: p.secondaryText, fontSize: 24),
-                  ),
-          ),
-        ],
+            SizedBox(
+              height: 32,
+              child: error != null
+                  ? Text(error, style: TextStyle(color: p.errorText, fontSize: 22))
+                  : Text(
+                      preview == null ? '' : '= $preview',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: p.secondaryText, fontSize: 24),
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }
