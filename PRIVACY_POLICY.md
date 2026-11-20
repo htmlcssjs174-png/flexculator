@@ -1,6 +1,6 @@
 # Privacy Policy — Flexculator
 
-_Last updated: November 7, 2026_
+_Last updated: November 19, 2026_
 
 ## Overview
 
@@ -44,4 +44,4 @@ If this policy changes, the updated version will be published in the app and on 
 
 ## Contact
 
-Questions about this policy? Contact Flexculator Developer at your-email@example.com.
+Questions about this policy? Contact Flexculator Developer at m.kam2812005@gmail.com.

@@ -44,7 +44,8 @@ flutter run
 
 Release signing: create `android/key.properties` (`storeFile`, `storePassword`,
 `keyAlias`, `keyPassword`). Without it, release builds use the debug key so
-the project still builds.
+the project still builds. Never commit `key.properties` or the keystore; both
+are git-ignored.
 
-Before publishing, replace the placeholder contact details in
-`lib/privacy/privacy_policy.dart` and `PRIVACY_POLICY.md`.
+Hosted privacy policy (used for the Play Store listing):
+https://htmlcssjs174-png.github.io/flexculator-privacy-policy/

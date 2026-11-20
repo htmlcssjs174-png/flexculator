@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
-// TODO(publisher): replace with your real contact details before publishing.
 const kAppName = 'Flexculator';
 const kDeveloperName = 'Flexculator Developer';
-const kContactEmail = 'your-email@example.com';
-const kPolicyLastUpdated = 'November 7, 2026';
+const kContactEmail = 'm.kam2812005@gmail.com';
+const kPolicyLastUpdated = 'November 19, 2026';
 
 /// The same text is published in PRIVACY_POLICY.md at the repository root
 /// (host that file, e.g. with GitHub Pages, for the Play Store listing).
