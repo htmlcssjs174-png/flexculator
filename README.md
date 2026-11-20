@@ -48,4 +48,4 @@ the project still builds. Never commit `key.properties` or the keystore; both
 are git-ignored.
 
 Hosted privacy policy (used for the Play Store listing):
-https://htmlcssjs174-png.github.io/flexculator-privacy-policy/
+https://kamal-7861.github.io/flexculator-privacy-policy/
