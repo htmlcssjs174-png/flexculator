@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'links.dart';
+
 const kAppName = 'Flexculator';
 const kDeveloperName = 'Flexculator Developer';
 const kContactEmail = 'm.kam2812005@gmail.com';
@@ -97,6 +99,15 @@ class PrivacyPolicyPage extends StatelessWidget {
                     style: TextStyle(color: theme.colorScheme.onPrimaryContainer)),
                 subtitle: Text('No accounts, no ads, no analytics, no internet access.',
                     style: TextStyle(color: theme.colorScheme.onPrimaryContainer)),
+              ),
+            ),
+            Card(
+              elevation: 0,
+              child: ListTile(
+                leading: const Icon(Icons.mail_outline),
+                title: const Text('Contact the developer'),
+                subtitle: const Text(kContactEmail),
+                onTap: () => contactDeveloper(ScaffoldMessenger.of(context)),
               ),
             ),
             const SizedBox(height: 8),

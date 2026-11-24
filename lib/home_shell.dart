@@ -3,9 +3,12 @@ import 'package:flutter/material.dart';
 import 'app_settings.dart';
 import 'calculator/calculator_page.dart';
 import 'converter/converter_page.dart';
-import 'privacy/privacy_policy.dart';
+import 'privacy/links.dart';
 import 'settings/appearance_page.dart';
 import 'vault/vault_gate.dart';
+
+/// Shown in the About dialog. Keep in sync with `version:` in pubspec.yaml.
+const kAppVersion = '1.1.2';
 
 enum Section { calculator, converter }
 
@@ -144,14 +147,22 @@ class _AppDrawer extends StatelessWidget {
                 onOpenVault();
               }),
             _tile(context, Icons.palette_outlined, 'Appearance', () => push(const AppearancePage())),
-            _tile(context, Icons.privacy_tip_outlined, 'Privacy Policy',
-                () => push(const PrivacyPolicyPage())),
+            _tile(context, Icons.privacy_tip_outlined, 'Privacy Policy', () {
+              final navigator = Navigator.of(context);
+              close();
+              openPrivacyPolicy(navigator);
+            }),
+            _tile(context, Icons.mail_outline, 'Contact developer', () {
+              final messenger = ScaffoldMessenger.of(context);
+              close();
+              contactDeveloper(messenger);
+            }),
             _tile(context, Icons.info_outline, 'About', () {
               close();
               showAboutDialog(
                 context: context,
                 applicationName: 'Flexculator',
-                applicationVersion: '1.1.0',
+                applicationVersion: kAppVersion,
                 applicationIcon: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.asset('assets/icon/flexculator_app_icon.png', width: 48, height: 48),
