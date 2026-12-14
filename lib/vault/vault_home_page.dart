@@ -1,9 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:photo_manager/photo_manager.dart';
-
-import 'gallery_picker_page.dart';
 
 import 'pin_pad.dart';
 import 'vault_settings_page.dart';
@@ -107,78 +104,11 @@ class _VaultHomePageState extends State<VaultHomePage>
   // Importing
   // ---------------------------------------------------------------------------
 
-  /// Hides photos/videos: copy into the vault, verify, then delete the
-  /// originals from the device media library so they leave the Gallery.
+  /// Adds photos/videos through the system photo picker. This needs no
+  /// photo/video permission: the app only receives the items the user picks.
+  /// Without broad media access the app cannot delete the originals, so the
+  /// confirmation dialog asks the user to delete them from the Gallery.
   Future<void> _addMedia() async {
-    final result = await Navigator.of(context).push<Object>(
-      MaterialPageRoute(builder: (_) => const GalleryPickerPage()),
-    );
-    if (result == 'system_picker') return _addMediaCopyOnly();
-    if (result is! List<AssetEntity> || result.isEmpty || !mounted) return;
-
-    setState(() => _importing = true);
-    final copiedIds = <String>[];
-    var failed = 0;
-    for (final asset in result) {
-      try {
-        final file = await asset.originFile;
-        if (file == null) throw const FormatException('File not available');
-        final title = await asset.titleAsync;
-        await _storage!.import(
-          file.path,
-          originalName: title.isNotEmpty ? title : null,
-          asMedia: true,
-        );
-        copiedIds.add(asset.id);
-      } catch (_) {
-        failed++;
-      }
-    }
-
-    // Shows the system "Allow Flexculator to delete N items?" dialog on
-    // Android 11+ (and iOS). Only items that were safely copied are deleted.
-    var deleted = <String>[];
-    if (copiedIds.isNotEmpty) {
-      try {
-        deleted = await VaultSession.withoutAutoLock(
-          () => PhotoManager.editor.deleteWithIds(copiedIds),
-        );
-      } catch (_) {
-        deleted = [];
-      }
-    }
-    await PhotoManager.clearFileCache();
-    await _load();
-    if (!mounted) return;
-    setState(() => _importing = false);
-
-    final hidden = deleted.length;
-    final stillVisible = copiedIds.length - hidden;
-    final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
-    final lines = <String>[
-      if (hidden > 0)
-        '$hidden item${hidden == 1 ? ' was' : 's were'} moved into the vault and removed from your Gallery.',
-      if (hidden > 0 && isIOS)
-        'iOS keeps deleted photos in "Recently Deleted" for 30 days. Empty it to remove them completely.',
-      if (stillVisible > 0)
-        '$stillVisible item${stillVisible == 1 ? ' is' : 's are'} in the vault, but the original was not '
-            'deleted (the delete request was cancelled). Delete it from your Gallery to hide it.',
-      if (failed > 0) '$failed item${failed == 1 ? '' : 's'} could not be added and were left untouched.',
-    ];
-    if (lines.isEmpty) return;
-    showDialog<void>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: Text(hidden > 0 ? 'Hidden' : 'Added to vault'),
-        content: Text(lines.join('\n\n')),
-        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
-      ),
-    );
-  }
-
-  /// Permission-free fallback using the system photo picker. Only copies;
-  /// the originals stay in the Gallery.
-  Future<void> _addMediaCopyOnly() async {
     final picked = await VaultSession.withoutAutoLock(
       () => ImagePicker().pickMultipleMedia(requestFullMetadata: false),
     );
@@ -214,10 +144,11 @@ class _VaultHomePageState extends State<VaultHomePage>
         context: context,
         builder: (c) => AlertDialog(
           title: Text('$added item${added == 1 ? '' : 's'} added to the vault'),
-          content: const Text(
-            'A private copy is now in the vault.\n\n'
-            'To hide it completely, delete the original from your Gallery or file manager, '
-            'and empty its Trash / Recently deleted folder.',
+          content: Text(
+            'A private copy ${added == 1 ? 'is' : 'of each is'} now in the vault.\n\n'
+            'Last step: open your ${asMedia ? 'Gallery' : 'file manager'}, delete the '
+            'original${added == 1 ? '' : 's'}, then empty its Trash / Recently deleted folder. '
+            'Until then, the original${added == 1 ? ' is' : 's are'} still visible there.',
           ),
           actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
         ),
@@ -344,7 +275,7 @@ class _VaultHomePageState extends State<VaultHomePage>
   Widget _mediaGrid() {
     if (_media.isEmpty) {
       return _empty(Icons.photo_library_outlined,
-          'No photos or videos yet.\nTap "Add photos" to hide them from your Gallery.');
+          'No photos or videos yet.\nTap "Add photos" to keep private copies here.');
     }
     return GridView.builder(
       padding: const EdgeInsets.fromLTRB(4, 4, 4, 96),

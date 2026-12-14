@@ -1,20 +1,21 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- No INTERNET permission on purpose: the app works fully offline and
          nothing (including vault content) can be sent anywhere by it. -->
 
-    <!-- Photo/video access so the vault can move items out of the Gallery:
-         the app copies the chosen items into private storage and then deletes
-         the originals (Android shows a confirmation dialog for the delete).
-         Google Play requires a "Photo and video permissions" declaration in
-         the Play Console for READ_MEDIA_IMAGES / READ_MEDIA_VIDEO. -->
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-    <!-- Android 14+: lets users grant access to selected photos only. -->
-    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
-    <!-- Android 10 and older: delete originals and "Unhide" back to Gallery. -->
+    <!-- No photo/video library permission: "Add photos" uses the system photo
+         picker, which hands the app only the items the user selects, so no
+         Play Console "Photo and video permissions" declaration is needed.
+         The remove rules stop any plugin from merging these back in. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:node="remove" />
+    <!-- Android 9 and older only: "Unhide" saves a vault item back to the
+         Gallery. Android 10+ needs no permission for that. -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="29" />
