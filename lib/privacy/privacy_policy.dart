@@ -5,7 +5,7 @@ import 'links.dart';
 const kAppName = 'Flexculator';
 const kDeveloperName = 'Flexculator Developer';
 const kContactEmail = 'm.kam2812005@gmail.com';
-const kPolicyLastUpdated = 'November 19, 2026';
+const kPolicyLastUpdated = 'December 13, 2026';
 
 /// The same text is published in PRIVACY_POLICY.md at the repository root
 /// (host that file, e.g. with GitHub Pages, for the Play Store listing).
@@ -39,12 +39,10 @@ const privacyPolicySections = <(String, String)>[
   ),
   (
     'Permissions',
-    '• Photos and videos: used to show your photos inside the app so you can choose which '
-        'ones to hide. The items you choose are copied into the vault and, after you confirm '
-        'the system prompt, the originals are deleted from your gallery. The app does not '
-        'read, analyse or upload any other photos. If you prefer not to grant this access, '
-        'you can use the system photo picker instead; then only copies are made and the '
-        'originals stay in your gallery.\n'
+    '• Photos and videos: the app does not request access to your photo library. When you '
+        'choose "Add photos", the system photo picker opens and the app receives only the '
+        'items you select. Those items are copied into the vault; the originals stay in your '
+        'gallery until you delete them yourself.\n'
         '• Files: used only when you choose files to add to the vault.\n'
         '• Save to gallery: used only when you choose "Unhide" to move a vault item back to '
         'your gallery (on older Android versions this requires the storage permission).\n'

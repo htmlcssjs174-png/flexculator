@@ -1,6 +1,6 @@
 # Privacy Policy — Flexculator
 
-_Last updated: November 19, 2026_
+_Last updated: December 13, 2026_
 
 ## Overview
 
@@ -20,7 +20,7 @@ Photos, videos, files and notes you add to the vault are copied into the app's p
 
 ## Permissions
 
-- Photos and videos: used to show your photos inside the app so you can choose which ones to hide. The items you choose are copied into the vault and, after you confirm the system prompt, the originals are deleted from your gallery. The app does not read, analyse or upload any other photos. If you prefer not to grant this access, you can use the system photo picker instead; then only copies are made and the originals stay in your gallery.
+- Photos and videos: the app does not request access to your photo library. When you choose "Add photos", the system photo picker opens and the app receives only the items you select. Those items are copied into the vault; the originals stay in your gallery until you delete them yourself.
 - Files: used only when you choose files to add to the vault.
 - Save to gallery: used only when you choose "Unhide" to move a vault item back to your gallery (on older Android versions this requires the storage permission).
 
